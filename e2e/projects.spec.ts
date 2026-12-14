@@ -17,6 +17,11 @@ test.describe("proyectos", () => {
         page.getByRole("link", { name: new RegExp(project.name) }).first(),
       ).toHaveAttribute("href", `/proyectos/${project.slug}`);
     }
+    /* El mismo marketplace de la landing: todas las tarjetas, con sus filtros. */
+    const marketplace = page.locator("#todos");
+    await expect(marketplace.locator("li:visible article")).toHaveCount(12);
+    await marketplace.getByRole("button", { name: /^Demos y conceptos/ }).click();
+    await expect(marketplace.locator("li:visible article")).toHaveCount(6);
   });
 
   for (const project of PROJECTS) {

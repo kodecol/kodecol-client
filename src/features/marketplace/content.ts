@@ -1,11 +1,12 @@
 import { build_whatsapp_url } from "@/shared/lib/build_whatsapp_url";
 import { SITE_CONFIG } from "@/shared/config/site_config";
-import type { PortfolioItem, ProjectsContent } from "./types";
+import type { MarketplaceContent, MarketplaceHeader, MarketplaceItem } from "./types";
 
 /*
-  Copy y catálogo del marketplace #proyectos de la landing (aprobado en el canvas el
-  14 dic. 2026). Las fichas de Neon Night, The Brothers Inc y Ducks Machine viven en
-  content/projects/; aquí solo está la tarjeta que lleva a ellas.
+  Fuente única del marketplace de proyectos (aprobado en el canvas el 14 dic. 2026):
+  lo usan la landing (#proyectos) y /proyectos a través de ProjectMarketplace. Un
+  proyecto nuevo se agrega SOLO aquí. Las fichas de Neon Night, The Brothers Inc y
+  Ducks Machine viven en content/projects/; aquí solo está la tarjeta que lleva a ellas.
 
   Demos: solo las publicadas en demos.kodecol.co (ver PROYECTOS.md). Se enlaza la ruta
   demos.kodecol.co/<slug>/ y no el subdominio corto, que depende de AutoSSL.
@@ -13,12 +14,14 @@ import type { PortfolioItem, ProjectsContent } from "./types";
 
 const DEMOS_BASE = "https://demos.kodecol.co";
 
-export const PROJECTS_CONTENT = {
-  eyebrow: "Proyectos",
-  title_lead: "Lo que ya construimos,",
-  title_accent: "funcionando hoy.",
-  description:
-    "Tiendas, sitios de marca, automatizaciones y demos hechas para negocios reales. Filtra por lo que necesitas y mira cómo se siente.",
+export const MARKETPLACE_CONTENT = {
+  header: {
+    eyebrow: "Proyectos",
+    title_lead: "Lo que ya construimos,",
+    title_accent: "funcionando hoy.",
+    description:
+      "Tiendas, sitios de marca, automatizaciones y demos hechas para negocios reales. Filtra por lo que necesitas y mira cómo se siente.",
+  },
   stat_projects_label: "proyectos",
   stat_kinds_label: "tipos de solución",
   filters_label: "Filtrar proyectos por tipo",
@@ -41,9 +44,18 @@ export const PROJECTS_CONTENT = {
   cta_body: "Diagnóstico de 30 minutos, sin costo. Si no necesitas software, te lo decimos.",
   cta_primary: "Agendar diagnóstico",
   cta_secondary: { label: "Ver el catálogo", href: "/catalogo" },
-} as const satisfies ProjectsContent;
+} as const satisfies MarketplaceContent;
 
-export const PROJECTS_WHATSAPP_URL = build_whatsapp_url(
+/** Encabezado de /proyectos: el héroe ya dice «Hecho aquí», aquí se invita a filtrar. */
+export const MARKETPLACE_INDEX_HEADER = {
+  eyebrow: "Todos los proyectos",
+  title_lead: "Busca el tuyo",
+  title_accent: "por tipo o por sector.",
+  description:
+    "Sitios y tiendas en vivo, automatizaciones que ya operan, nuestro propio producto y las demos que preparamos para cada propuesta.",
+} as const satisfies MarketplaceHeader;
+
+export const MARKETPLACE_WHATSAPP_URL = build_whatsapp_url(
   SITE_CONFIG.whatsapp_number,
   "Hola Kodecol, vi sus proyectos y quiero agendar mi diagnóstico gratis.",
 );
@@ -64,7 +76,7 @@ const demo_shot = (file: string, name: string) => ({
   alt: `Portada de la demo de ${name}`,
 });
 
-export const PORTFOLIO_ITEMS = [
+export const MARKETPLACE_ITEMS = [
   {
     id: "neon-night",
     kind: "site",
@@ -253,4 +265,4 @@ export const PORTFOLIO_ITEMS = [
     primary: { label: "Abrir demo", href: `${DEMOS_BASE}/dalton/`, external: true },
     secondary: { label: "demos.kodecol.co" },
   },
-] as const satisfies readonly PortfolioItem[];
+] as const satisfies readonly MarketplaceItem[];

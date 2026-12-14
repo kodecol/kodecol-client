@@ -9,7 +9,8 @@ import { FinalCtaSection } from "@/features/landing/final_cta/final_cta_section"
 import { HeroSection } from "@/features/landing/hero/hero_section";
 import { OwnBrandsSection } from "@/features/landing/own_brands/own_brands_section";
 import { ProcessSection } from "@/features/landing/process/process_section";
-import { ProjectsSection } from "@/features/landing/projects/projects_section";
+import { build_marketplace_band_images } from "@/features/marketplace/marketplace_band";
+import { ProjectMarketplace } from "@/features/marketplace/project_marketplace";
 import { ServicesSection } from "@/features/landing/services/services_section";
 import { TeamSection } from "@/features/landing/team/team_section";
 import { WhyKodecolSection } from "@/features/landing/why_kodecol/why_kodecol_section";
@@ -25,7 +26,6 @@ import {
   build_website_node,
 } from "@/shared/seo/site_nodes";
 import { build_absolute_url } from "@/shared/seo/urls";
-import type { CurvedBandImage } from "@/shared/ui/curved_band";
 import { Footer } from "@/shared/ui/footer";
 import { Navbar } from "@/shared/ui/navbar";
 import { MAIN_CONTENT_ID } from "@/shared/ui/skip_link";
@@ -55,17 +55,8 @@ export default function LandingPage() {
   const profiles = get_developer_profile_repository().get_all();
   const projects = get_client_project_repository().get_all();
 
-  /* La banda curva del héroe: capturas reales de cada proyecto, intercaladas,
-     más la de cada marca propia que tenga captura. Variante WebP 1x ya generada. */
-  const work_images: CurvedBandImage[] = [];
-  for (let round = 0; round < 3; round++) {
-    for (const project of projects) {
-      const shot = project.detail.desktop_shots[round];
-      if (shot) work_images.push({ src: `${shot.src_base}.webp`, alt: shot.alt });
-    }
-    const capture = brands[round]?.detail.hero_capture;
-    if (capture) work_images.push({ src: `${capture.src_base}.webp`, alt: capture.alt });
-  }
+  /* La banda curva del héroe sale del mismo catálogo que el marketplace de proyectos. */
+  const work_images = build_marketplace_band_images(projects);
 
   const canonical = build_absolute_url("/");
   const organization = build_organization_node();
@@ -137,7 +128,7 @@ export default function LandingPage() {
       <main id={MAIN_CONTENT_ID}>
         <HeroSection work_images={work_images} />
         <ServicesSection services={services} />
-        <ProjectsSection projects={projects} />
+        <ProjectMarketplace projects={projects} section_id="proyectos" title_id="proyectos-title" className="pb-6 pt-32" />
         <OwnBrandsSection brands={brands} />
         <WhyKodecolSection />
         <ProcessSection />

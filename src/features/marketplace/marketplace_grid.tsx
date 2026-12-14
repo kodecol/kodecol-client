@@ -6,11 +6,11 @@ import { cn } from "@/shared/lib/cn";
 import { Chip } from "@/shared/ui/chip";
 import { LineIcon } from "@/shared/ui/line_icon";
 import { StaticPicture } from "@/shared/ui/static_picture";
-import type { PortfolioFilter, PortfolioItem, PortfolioLink } from "./types";
+import type { MarketplaceFilter, MarketplaceItem, MarketplaceLink } from "./types";
 
-interface PortfolioGridProps {
-  items: readonly PortfolioItem[];
-  filters: readonly PortfolioFilter[];
+interface MarketplaceGridProps {
+  items: readonly MarketplaceItem[];
+  filters: readonly MarketplaceFilter[];
   labels: {
     filters_label: string;
     search_label: string;
@@ -34,8 +34,8 @@ function normalize(text: string): string {
  * Hoja client. Todas las tarjetas se renderizan siempre (el HTML exportado las trae
  * completas, para buscadores y sin JS) y el filtro solo les pone `hidden`.
  */
-export function PortfolioGrid({ items, filters, labels }: PortfolioGridProps) {
-  const [filter, set_filter] = useState<PortfolioFilter["id"]>("all");
+export function MarketplaceGrid({ items, filters, labels }: MarketplaceGridProps) {
+  const [filter, set_filter] = useState<MarketplaceFilter["id"]>("all");
   const [query, set_query] = useState("");
   const search_id = useId();
 
@@ -51,7 +51,7 @@ export function PortfolioGrid({ items, filters, labels }: PortfolioGridProps) {
   );
 
   const words = normalize(query).split(/\s+/).filter(Boolean);
-  const is_visible = (item: PortfolioItem) =>
+  const is_visible = (item: MarketplaceItem) =>
     (filter === "all" || item.kind === filter) &&
     words.every((word) => haystacks.get(item.id)?.includes(word));
   const visible_count = items.filter(is_visible).length;
@@ -115,7 +115,7 @@ export function PortfolioGrid({ items, filters, labels }: PortfolioGridProps) {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <li key={item.id} hidden={!is_visible(item)}>
-            <PortfolioCard item={item} />
+            <ProjectCard item={item} />
           </li>
         ))}
       </ul>
@@ -137,7 +137,7 @@ export function PortfolioGrid({ items, filters, labels }: PortfolioGridProps) {
   );
 }
 
-function CardLink({ link, className, children }: { link: PortfolioLink; className: string; children: React.ReactNode }) {
+function CardLink({ link, className, children }: { link: MarketplaceLink; className: string; children: React.ReactNode }) {
   if (link.external) {
     return (
       <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -152,7 +152,7 @@ function CardLink({ link, className, children }: { link: PortfolioLink; classNam
   );
 }
 
-function PortfolioCard({ item }: { item: PortfolioItem }) {
+function ProjectCard({ item }: { item: MarketplaceItem }) {
   const { image, secondary } = item;
 
   return (

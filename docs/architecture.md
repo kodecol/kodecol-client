@@ -17,7 +17,7 @@ src/adapters/     Implementaciones de puertos (lado driven). Conocen zod y la fu
                   (hoy JSON local; mañana un CMS). Exportan una factoría por puerto.
 src/features/     Vertical slices. Cada slice = componentes + content.ts + types.ts propios.
   landing/        Un slice por sección de la landing (hero — incluye el texto, la trust bar y la
-                  banda curva de trabajo real —, services, projects, own_brands, why_kodecol
+                  banda curva de trabajo real —, services, own_brands, why_kodecol
                   (Espacio), process, team, final_cta).
   portfolio/      UNA plantilla polimórfica que recibe DeveloperProfile por props,
                   más la plantilla del índice /equipo.
@@ -27,6 +27,11 @@ src/features/     Vertical slices. Cada slice = componentes + content.ts + types
                   más la plantilla del índice /servicios.
   project/        UNA plantilla polimórfica que recibe ClientProject por props (proyectos
                   hechos para clientes), más la plantilla del índice /proyectos.
+  marketplace/    EL componente de proyectos (ProjectMarketplace): tarjetas, filtros y
+                  búsqueda, con todos los proyectos en content.ts (fuente única). Lo
+                  componen la landing (#proyectos) y /proyectos; la banda curva del héroe
+                  sale del mismo catálogo (marketplace_band.ts). Un proyecto nuevo se
+                  agrega SOLO en content.ts.
   catalog/        Catálogo comercial /catalogo: precios, planes y condiciones en content.ts
                   (fuente única de los precios), estilos acotados a .cat en catalog.css
                   (como la Biblioteca bajo .lib) e ilustraciones SVG en art/.
@@ -107,7 +112,7 @@ la hoja client mínima (ej. `hero_section.tsx` server → `hero_visual.tsx` clie
 
 Hojas client existentes: `reveal`, `experience_timeline`, `navbar_client`, `giant_word`,
 `fireflies`, `velaris_gradient`, `warp_carousel`, `black_hole`, `curved_band`,
-`perspective_tunnel`, `portfolio_grid` (filtros del marketplace de proyectos), `anatomy_leaders` y `flow_line`
+`perspective_tunnel`, `marketplace_grid` (filtros del marketplace de proyectos), `anatomy_leaders` y `flow_line`
 (fichas de proyecto), `catalog_folder` y `process_stepper` (catálogo). Todas se pausan fuera de pantalla y respetan `prefers-reduced-motion`.
 
 ## 6. Contenido

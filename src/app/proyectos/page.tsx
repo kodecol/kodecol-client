@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { get_client_project_repository, get_service_offering_repository } from "@/adapters/content";
+import { MARKETPLACE_INDEX_HEADER } from "@/features/marketplace/content";
+import { ProjectMarketplace } from "@/features/marketplace/project_marketplace";
 import { ProjectIndexTemplate } from "@/features/project/project_index_template";
 import { build_service_links } from "@/shared/config/service_links";
 import { build_page_metadata } from "@/shared/seo/build_page_metadata";
@@ -17,12 +19,12 @@ import { Footer } from "@/shared/ui/footer";
 import { Navbar } from "@/shared/ui/navbar";
 import { MAIN_CONTENT_ID } from "@/shared/ui/skip_link";
 
-/* Página de categoría de los proyectos hechos para clientes: hub hacia cada ficha. */
+/* Página de categoría de los proyectos: el marketplace completo y el hub hacia cada ficha. */
 
 const PATH = "/proyectos";
 const TITLE = "Proyectos";
 const DESCRIPTION =
-  "Sitios y productos que Kodecol construyó para clientes reales: e-commerce de lujo, un estudio de música y un sitio 3D para un taller de rotulación.";
+  "Sitios, tiendas, automatizaciones y demos que Kodecol construyó para negocios reales: e-commerce de lujo, procesos de Terpel y Fedegolf, Axi Connect y más.";
 
 export const metadata: Metadata = build_page_metadata({
   title: TITLE,
@@ -64,7 +66,19 @@ export default function ProjectsIndexPage() {
       />
       <Navbar current_href="/proyectos" />
       <main id={MAIN_CONTENT_ID}>
-        <ProjectIndexTemplate projects={projects} />
+        <ProjectIndexTemplate
+          projects={projects}
+          marketplace={
+            <ProjectMarketplace
+              projects={projects}
+              section_id="todos"
+              title_id="todos-los-proyectos-title"
+              header={MARKETPLACE_INDEX_HEADER}
+              show_cta={false}
+              className="pb-24 pt-20"
+            />
+          }
+        />
       </main>
       <Footer service_links={service_links} />
     </>
