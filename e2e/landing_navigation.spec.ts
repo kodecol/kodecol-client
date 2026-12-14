@@ -20,7 +20,7 @@ test.describe("navegación de la landing", () => {
       await expect(links).toBeVisible();
     }
 
-    const labels = ["Servicios", "Proyectos", "Axi Connect", "Biblioteca", "Equipo"];
+    const labels = ["Servicios", "Catálogo", "Proyectos", "Axi Connect", "Biblioteca", "Equipo"];
     for (const label of labels) {
       await expect(links.getByRole("link", { name: label, exact: true })).toBeVisible();
     }

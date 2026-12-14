@@ -62,6 +62,7 @@ export const SITE_CONFIG = {
      lo nuestro → quiénes somos. La conversión vive en el CTA del navbar. */
   nav_links: [
     { label: "Servicios", href: "/#servicios" },
+    { label: "Catálogo", href: "/catalogo" },
     { label: "Proyectos", href: "/proyectos" },
     { label: "Axi Connect", href: "/marcas/axi-connect" },
     { label: "Biblioteca", href: "/biblioteca" },
