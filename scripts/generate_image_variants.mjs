@@ -36,8 +36,8 @@ const FIXED_SOURCES = [
   { path: "public/images/catalog/case_fedegolf.jpg", width: 600 },
   /* Capturas reales (3200×2000) de los sitios y demos del marketplace de proyectos:
      tarjetas, franja «Trabajo real» y carrusel del hero de /proyectos. */
-  ...["enblanco", "transur", "exiles_dreams", "luva23", "jmauro", "dalton"].map((name) => ({
-    path: `public/images/portfolio/${name}_web.jpg`,
+  ...["enblanco_web", "transur_bus", "exiles_dreams_web", "luva23_web", "jmauro_web", "dalton_web"].map((name) => ({
+    path: `public/images/portfolio/${name}.jpg`,
     width: 1000,
   })),
   /* Escenas de la pradera (renders 3D propios, en capas: fondo + objeto con alfa).

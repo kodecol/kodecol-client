@@ -73,6 +73,32 @@ const LENS = {
   samples: 16,
 };
 
+/* Zona del lente sin refracción: el borde líquido empieza en rim_start (0,578). */
+const LENS_CLEAR = 0.54;
+
+/**
+ * Escala del lente para que la tarjeta del centro (16:10, alto `panel_h` en un
+ * lienzo de alto `H`) quede entera dentro de la zona limpia. Mismas cuentas que
+ * el shader: unidades del alto del lienzo, elipse rotada `LENS.rotation` grados.
+ */
+function lens_scale_for(panel_h: number, H: number): number {
+  const angle = (LENS.rotation * Math.PI) / 180;
+  const ca = Math.cos(angle);
+  const sa = Math.sin(angle);
+  const hx = (panel_h * ASPECT) / 2 / H;
+  const hy = panel_h / 2 / H;
+  let farthest = 0;
+  for (const [x, y] of [
+    [hx, hy],
+    [hx, -hy],
+  ] as const) {
+    const rx = (ca * x + sa * y) / LENS.size_x;
+    const ry = (-sa * x + ca * y) / LENS.size_y;
+    farthest = Math.max(farthest, Math.hypot(rx, ry));
+  }
+  return Math.max(1, farthest / LENS_CLEAR);
+}
+
 const QUAD_VERTEX = `
 attribute vec2 a_pos;
 uniform vec4 u_rect;
@@ -437,8 +463,10 @@ function create_engine(host: HTMLElement, canvas: HTMLCanvasElement, options: En
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, target);
     gl.uniform1i(lu.uTex, 0);
-    /* El lente acompaña a la tarjeta: en un lienzo alto y angosto (celular) se encoge. */
-    const lens_scale = Math.min(1, Math.max(0.6, panel_h / H / 0.6));
+    /* El lente envuelve la tarjeta del centro: se agranda hasta que sus cuatro
+       esquinas quedan dentro de la zona limpia del vidrio, y el aro pasa por los
+       costados (como en la referencia), no por encima de la captura. */
+    const lens_scale = lens_scale_for(panel_h, H);
     gl.uniform1f(lu.uSizeX, LENS.size_x * lens_scale);
     gl.uniform1f(lu.uSizeY, LENS.size_y * lens_scale);
     gl.uniform1f(lu.uAspect, W / H);
