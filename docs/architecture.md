@@ -107,7 +107,7 @@ la hoja client mínima (ej. `hero_section.tsx` server → `hero_visual.tsx` clie
 
 Hojas client existentes: `reveal`, `experience_timeline`, `navbar_client`, `giant_word`,
 `fireflies`, `velaris_gradient`, `warp_carousel`, `black_hole`, `curved_band`,
-`perspective_tunnel`, `stack_depth` (pila de proyectos), `anatomy_leaders` y `flow_line`
+`perspective_tunnel`, `portfolio_grid` (filtros del marketplace de proyectos), `anatomy_leaders` y `flow_line`
 (fichas de proyecto), `catalog_folder` y `process_stepper` (catálogo). Todas se pausan fuera de pantalla y respetan `prefers-reduced-motion`.
 
 ## 6. Contenido

@@ -45,16 +45,35 @@ test.describe("secciones de la landing", () => {
     await expect(section.getByText("¿No sabes cuál necesitas?")).toBeVisible();
   });
 
-  test("proyectos: una tarjeta por proyecto y enlace al índice", async ({ page }) => {
+  test("proyectos: marketplace con filtros, búsqueda y enlaces a las fichas", async ({ page }) => {
     const section = page.locator("#proyectos");
     await section.scrollIntoViewIfNeeded();
-    for (const name of ["Neon Night", "The Brothers Inc", "Ducks Machine"]) {
-      await expect(section.getByRole("heading", { name: new RegExp(name) })).toBeVisible();
+    const cards = section.locator("li:visible article");
+    await expect(cards).toHaveCount(12);
+    for (const name of ["Neon Night", "The Brothers Inc", "Ducks Machine", "Terpel", "Fedegolf"]) {
+      await expect(section.getByRole("heading", { name, exact: true })).toBeVisible();
     }
     await expect(section.getByText("En construcción")).toBeVisible();
-    await expect(
-      section.getByRole("link", { name: "Ver todos los proyectos" }),
-    ).toHaveAttribute("href", "/proyectos");
+    await expect(section.getByRole("link", { name: /^Ver caso\s*:\s*Neon Night$/ })).toHaveAttribute(
+      "href",
+      "/proyectos/neon-night",
+    );
+
+    await section.getByRole("button", { name: /^Automatizaciones/ }).click();
+    await expect(section.getByRole("button", { name: /^Automatizaciones/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(cards).toHaveCount(2);
+
+    await section.getByRole("button", { name: /^Todos/ }).click();
+    await section.getByLabel("Buscar proyectos").fill("salesforce");
+    await expect(cards).toHaveCount(1);
+    await expect(section.getByRole("heading", { name: "Fedegolf", exact: true })).toBeVisible();
+
+    await section.getByLabel("Buscar proyectos").fill("no existe nada así");
+    await expect(cards).toHaveCount(0);
+    await section.getByRole("button", { name: "Ver todos" }).click();
+    await expect(cards).toHaveCount(12);
+
+    await expect(section.getByRole("link", { name: "Ver el catálogo" })).toHaveAttribute("href", "/catalogo");
   });
 
   test("por qué kodecol: 4 diferenciadores", async ({ page }) => {

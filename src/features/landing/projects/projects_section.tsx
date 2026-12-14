@@ -1,120 +1,101 @@
-import Link from "next/link";
 import type { ClientProject } from "@/core/domain/client_project";
 import { Button } from "@/shared/ui/button";
-import { Chip } from "@/shared/ui/chip";
 import { DisplayHeading } from "@/shared/ui/display_heading";
 import { Eyebrow } from "@/shared/ui/eyebrow";
-import { LineIcon } from "@/shared/ui/line_icon";
 import { Reveal } from "@/shared/ui/reveal";
-import { StaticPicture } from "@/shared/ui/static_picture";
-import { PROJECT_STATUS_LABEL, StatusChip } from "@/shared/ui/status_chip";
-import { PROJECTS_CONTENT } from "./content";
-import { StackDepth } from "./stack_depth";
+import { WhatsappIcon } from "@/shared/ui/whatsapp_icon";
+import { PORTFOLIO_ITEMS, PROJECTS_CONTENT, PROJECTS_WHATSAPP_URL } from "./content";
+import { PortfolioGrid } from "./portfolio_grid";
+import type { PortfolioItem } from "./types";
 
 interface ProjectsSectionProps {
-  /** Proyectos de dominio ya validados; llegan desde el composition root. */
+  /** Proyectos de dominio con ficha propia; llegan desde el composition root. */
   projects: readonly ClientProject[];
 }
 
+/** Una tarjeta que apunta a /proyectos/<slug> solo se muestra si esa ficha existe. */
+function has_valid_case(item: PortfolioItem, case_slugs: ReadonlySet<string>): boolean {
+  const match = /^\/proyectos\/([^/#?]+)/.exec(item.primary.href);
+  return !match || case_slugs.has(match[1]);
+}
+
 /**
- * Proyectos (#proyectos) en la landing: una pila de tarjetas sticky. Cada una
- * muestra el sitio del cliente encendido en un computador retro en la pradera
- * y lleva a su ficha. Server component; la profundidad de la pila es una hoja client.
+ * Proyectos (#proyectos) en la landing, en formato marketplace: sitios, tiendas,
+ * automatizaciones, el producto propio y las demos, con filtros por tipo y búsqueda.
+ * Server component; los filtros son una hoja client (PortfolioGrid).
  */
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
-  if (projects.length === 0) return null;
   const content = PROJECTS_CONTENT;
+  const case_slugs = new Set(projects.map((project) => project.slug));
+  const items: readonly PortfolioItem[] = PORTFOLIO_ITEMS.filter((item) => has_valid_case(item, case_slugs));
+  if (items.length === 0) return null;
+  const kinds = new Set(items.map((item) => item.kind)).size;
 
   return (
     <section id="proyectos" aria-labelledby="proyectos-title" className="relative px-6 pb-6 pt-32">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-10">
         <Reveal>
-          <header className="mb-14 grid items-end gap-6 md:grid-cols-[1.1fr_.9fr] md:gap-x-16">
-            <div className="grid gap-[18px]">
+          <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="grid max-w-[680px] gap-[18px]">
               <Eyebrow>{content.eyebrow}</Eyebrow>
               <DisplayHeading
                 id="proyectos-title"
                 lead={content.title_lead}
                 accent={content.title_accent}
-                className="max-w-[18ch] text-[clamp(34px,4.6vw,60px)] text-text-primary"
+                className="text-[clamp(34px,4.6vw,60px)] text-text-primary"
               />
+              <p className="max-w-[58ch] text-lg leading-relaxed text-text-secondary">{content.description}</p>
             </div>
-            <p className="max-w-[58ch] text-lg leading-relaxed text-text-secondary">{content.description}</p>
+            <dl className="flex shrink-0 gap-10">
+              <div className="grid gap-1">
+                <dt className="order-2 text-[13px] text-text-muted">{content.stat_projects_label}</dt>
+                <dd className="font-display text-[40px] font-bold leading-none text-text-primary">{items.length}</dd>
+              </div>
+              <div className="grid gap-1">
+                <dt className="order-2 text-[13px] text-text-muted">{content.stat_kinds_label}</dt>
+                <dd className="font-display text-[40px] font-bold leading-none text-text-primary">{kinds}</dd>
+              </div>
+            </dl>
           </header>
         </Reveal>
 
-        <StackDepth className="grid gap-7">
-          {projects.map((project, index) => (
-            <div
-              key={project.slug}
-              data-stack-item
-              className="sticky"
-              style={{ top: `calc(84px + ${index * 18}px)` }}
-            >
-              <Link
-                href={`/proyectos/${project.slug}`}
-                className="group grid origin-top overflow-hidden rounded-[32px] border border-border-default bg-[linear-gradient(160deg,var(--color-surface-3),var(--color-surface-1)_60%)] shadow-glass-lg will-change-transform md:min-h-[560px] md:grid-cols-[1.35fr_1fr]"
-              >
-                <div className="relative aspect-[16/10] md:aspect-auto">
-                  <StaticPicture
-                    src_base={project.scene.background.src_base}
-                    fallback_extension={project.scene.background.fallback_extension}
-                    width={1440}
-                    height={900}
-                    alt={`${project.name} encendido en un computador retro, en la pradera`}
-                    fill
-                    className="object-cover object-[62%_50%]"
-                  />
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,var(--color-surface-1))] md:bg-[linear-gradient(90deg,transparent_60%,var(--color-surface-1))]"
-                  />
-                </div>
-                <div className="flex flex-col gap-5 px-6 py-7 md:px-[46px] md:py-12">
-                  <p className="text-xs uppercase tracking-[0.14em] text-text-muted">
-                    {project.sector} · {project.city}
-                  </p>
-                  <h3 className="font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-none tracking-[-0.045em] text-text-primary">
-                    {project.name}
-                    <em className="mt-1.5 block font-serif text-[.86em] font-normal italic tracking-[-0.01em] text-mint-300">
-                      {project.teaser.accent}
-                    </em>
-                  </h3>
-                  <p className="text-text-secondary">{project.teaser.summary}</p>
-                  <ul className="grid gap-2.5 border-t border-border-default pt-[18px]">
-                    {project.teaser.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2.5 text-[14.5px] text-green-100">
-                        <span aria-hidden className="mt-3 h-px w-3.5 shrink-0 bg-mint-500" />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    <StatusChip status={project.status} label={PROJECT_STATUS_LABEL[project.status]} />
-                    {project.teaser.chips.map((chip) => (
-                      <Chip key={chip}>{chip}</Chip>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-mint-500">
-                    {content.card_link_label}
-                    <LineIcon
-                      name="arrow_right"
-                      size={16}
-                      className="transition-transform duration-slow ease-kodecol group-hover:translate-x-1"
-                    />
-                  </span>
-                </div>
-              </Link>
-            </div>
-          ))}
-        </StackDepth>
+        <PortfolioGrid
+          items={items}
+          filters={content.filters}
+          labels={{
+            filters_label: content.filters_label,
+            search_label: content.search_label,
+            search_placeholder: content.search_placeholder,
+            results_one: content.results_one,
+            results_many: content.results_many,
+            empty_title: content.empty_title,
+            empty_body: content.empty_body,
+            empty_reset: content.empty_reset,
+          }}
+        />
 
-        <div className="mt-11 flex justify-center">
-          <Button href="/proyectos" variant="secondary">
-            {content.all_label}
-            <LineIcon name="arrow_right" size={16} />
-          </Button>
-        </div>
+        <Reveal>
+          <div className="flex flex-col gap-7 rounded-[32px] border border-border-accent/40 bg-[linear-gradient(135deg,var(--color-green-950),var(--color-surface-1)_70%)] px-7 py-9 md:flex-row md:items-center md:justify-between md:px-11 md:py-11">
+            <div className="grid max-w-[560px] gap-2.5">
+              <p className="font-display text-[clamp(22px,2.4vw,30px)] font-bold leading-tight tracking-[-0.02em] text-text-primary">
+                {content.cta_lead}{" "}
+                <em className="font-serif text-[1.12em] font-normal italic tracking-normal text-green-200">
+                  {content.cta_accent}
+                </em>
+              </p>
+              <p className="leading-relaxed text-text-secondary">{content.cta_body}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button href={PROJECTS_WHATSAPP_URL} external>
+                <WhatsappIcon size={18} />
+                {content.cta_primary}
+              </Button>
+              <Button href={content.cta_secondary.href} variant="secondary">
+                {content.cta_secondary.label}
+              </Button>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
