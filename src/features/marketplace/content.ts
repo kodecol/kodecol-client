@@ -69,11 +69,11 @@ const shot = (slug: string, name: string) => ({
 });
 
 const demo_shot = (file: string, name: string) => ({
-  src_base: `/images/portfolio/${file}`,
+  src_base: `/images/portfolio/${file}_web`,
   fallback_extension: "jpg" as const,
-  width: 600,
-  height: 315,
-  alt: `Portada de la demo de ${name}`,
+  width: 1000,
+  height: 625,
+  alt: `Captura de la demo de ${name}`,
 });
 
 export const MARKETPLACE_ITEMS = [
@@ -170,7 +170,7 @@ export const MARKETPLACE_ITEMS = [
     sector: "Constructora · Caldas",
     line: "Lotes Tribunas: catálogo de lotes campestres y finca raíz.",
     chips: ["Next.js", "Catálogo"],
-    image: { ...demo_shot("enblanco", "enblanco"), alt: "Portada del sitio de enblanco" },
+    image: { ...demo_shot("enblanco", "enblanco"), alt: "Captura del sitio de enblanco" },
     primary: { label: "Visitar sitio", href: "https://enblanco.co/", external: true },
     secondary: { label: "enblanco.co" },
   },

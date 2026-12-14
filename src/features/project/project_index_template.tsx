@@ -1,55 +1,55 @@
-import type { ClientProject } from "@/core/domain/client_project";
 import { SITE_CONFIG } from "@/shared/config/site_config";
 import { Button } from "@/shared/ui/button";
 import { Eyebrow } from "@/shared/ui/eyebrow";
 import { Fireflies } from "@/shared/ui/fireflies";
 import { GiantWord } from "@/shared/ui/giant_word";
-import { PerspectiveTunnel, type TunnelImage } from "@/shared/ui/perspective_tunnel";
+import { LiquidGlassCarousel, type LiquidGlassItem } from "@/shared/ui/liquid_glass_carousel";
 import { StaticPicture } from "@/shared/ui/static_picture";
 import { WhatsappIcon } from "@/shared/ui/whatsapp_icon";
+import { PROJECT_INDEX_HERO } from "./index_content";
 
 interface ProjectIndexTemplateProps {
-  projects: readonly ClientProject[];
-  /** El marketplace de proyectos (features/portfolio), compuesto en la página. */
+  /** Pantallas del carrusel del héroe (las arma features/marketplace en la página). */
+  hero_items: readonly LiquidGlassItem[];
+  /** El marketplace de proyectos (features/marketplace), compuesto en la página. */
   marketplace: React.ReactNode;
 }
 
 /**
- * /proyectos: el túnel en perspectiva (las capturas reales vienen desde el
- * fondo con el scroll), el marketplace de proyectos (el mismo componente de la
- * landing, que la página pasa en `marketplace`) y un cierre con el orbe de luz en la pradera.
+ * /proyectos: héroe con el carrusel de vidrio líquido (capturas reales de cada
+ * sitio y demo), el marketplace de proyectos (el mismo componente de la landing,
+ * que la página pasa en `marketplace`) y un cierre con el orbe de luz en la pradera.
  */
-export function ProjectIndexTemplate({ projects, marketplace }: ProjectIndexTemplateProps) {
-  /* Intercaladas: una de cada proyecto por vuelta, y la de celular al final. */
-  const tunnel_images: TunnelImage[] = [];
-  for (let round = 0; round < 3; round++) {
-    for (const project of projects) {
-      const shot = project.detail.desktop_shots[round];
-      if (shot) tunnel_images.push({ src: `${shot.src_base}.webp`, label: project.name });
-    }
-  }
-  for (const project of projects) {
-    tunnel_images.push({ src: `${project.detail.mobile_shot.src_base}.webp`, label: project.name, portrait: true });
-  }
-
+export function ProjectIndexTemplate({ hero_items, marketplace }: ProjectIndexTemplateProps) {
+  const hero = PROJECT_INDEX_HERO;
   return (
     <>
-      <section aria-labelledby="proyectos-title">
-        <PerspectiveTunnel images={tunnel_images}>
-          <div>
-            <Eyebrow className="justify-center">Proyectos Kodecol</Eyebrow>
-            <h1
-              id="proyectos-title"
-              className="mt-[18px] font-display text-[clamp(48px,8.4vw,124px)] font-extrabold leading-[.95] tracking-[-0.045em] text-text-primary"
-            >
-              Hecho aquí.
-              <em className="block font-serif text-[.82em] font-normal italic tracking-[-0.02em] text-green-200">
-                Funcionando allá afuera.
-              </em>
-            </h1>
-            <p className="mt-5 text-text-secondary">Baja para atravesar el trabajo.</p>
-          </div>
-        </PerspectiveTunnel>
+      <section aria-labelledby="proyectos-title" className="relative isolate overflow-hidden pt-28">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80%] bg-[radial-gradient(60%_55%_at_50%_45%,color-mix(in_srgb,var(--color-mint-500)_10%,transparent),transparent_70%)]"
+        />
+        <div className="mx-auto grid max-w-[1200px] justify-items-center px-6 text-center">
+          <Eyebrow className="justify-center">{hero.eyebrow}</Eyebrow>
+          <h1
+            id="proyectos-title"
+            className="mt-[18px] font-display text-[clamp(40px,5.4vw,84px)] font-extrabold leading-[.95] tracking-[-0.045em] text-text-primary"
+          >
+            {hero.title_lead}
+            <em className="block font-serif text-[.82em] font-normal italic tracking-[-0.02em] text-green-200">
+              {hero.title_accent}
+            </em>
+          </h1>
+          <p className="mt-4 max-w-[56ch] text-text-secondary">{hero.description}</p>
+        </div>
+        <LiquidGlassCarousel
+          items={hero_items}
+          label={hero.carousel_label}
+          open_label={hero.open_label}
+          previous_label={hero.previous_label}
+          next_label={hero.next_label}
+          className="h-[440px] sm:h-[clamp(480px,calc(100svh-330px),640px)]"
+        />
       </section>
 
       {marketplace}

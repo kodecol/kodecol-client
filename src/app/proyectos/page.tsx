@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { get_client_project_repository, get_service_offering_repository } from "@/adapters/content";
 import { MARKETPLACE_INDEX_HEADER } from "@/features/marketplace/content";
+import { build_marketplace_carousel_items } from "@/features/marketplace/marketplace_band";
 import { ProjectMarketplace } from "@/features/marketplace/project_marketplace";
 import { ProjectIndexTemplate } from "@/features/project/project_index_template";
 import { build_service_links } from "@/shared/config/service_links";
@@ -67,7 +68,7 @@ export default function ProjectsIndexPage() {
       <Navbar current_href="/proyectos" />
       <main id={MAIN_CONTENT_ID}>
         <ProjectIndexTemplate
-          projects={projects}
+          hero_items={build_marketplace_carousel_items(projects)}
           marketplace={
             <ProjectMarketplace
               projects={projects}

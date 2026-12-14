@@ -34,10 +34,11 @@ const FIXED_SOURCES = [
   /* Fotos de los casos de automatización del /catalogo (Terpel y Fedegolf). */
   { path: "public/images/catalog/case_terpel.jpg", width: 600 },
   { path: "public/images/catalog/case_fedegolf.jpg", width: 600 },
-  /* Portadas de los sitios y demos del marketplace de proyectos (landing #proyectos). */
+  /* Capturas reales (3200×2000) de los sitios y demos del marketplace de proyectos:
+     tarjetas, franja «Trabajo real» y carrusel del hero de /proyectos. */
   ...["enblanco", "transur", "exiles_dreams", "luva23", "jmauro", "dalton"].map((name) => ({
-    path: `public/images/portfolio/${name}.jpg`,
-    width: 600,
+    path: `public/images/portfolio/${name}_web.jpg`,
+    width: 1000,
   })),
   /* Escenas de la pradera (renders 3D propios, en capas: fondo + objeto con alfa).
      Fondo y recorte deben tener el MISMO ancho de variante para que calcen. */

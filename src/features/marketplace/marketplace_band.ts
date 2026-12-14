@@ -1,5 +1,6 @@
 import type { ClientProject } from "@/core/domain/client_project";
 import type { CurvedBandImage } from "@/shared/ui/curved_band";
+import type { LiquidGlassItem } from "@/shared/ui/liquid_glass_carousel";
 import { select_marketplace_items } from "./project_marketplace";
 
 /* Por debajo de este ancho a 1x, la banda usa la variante @2x: sus tarjetas son grandes. */
@@ -32,4 +33,21 @@ export function build_marketplace_band_images(projects: readonly ClientProject[]
   }
 
   return images;
+}
+
+/**
+ * Tarjetas del carrusel de vidrio líquido del héroe de /proyectos: una por
+ * pantalla del catálogo (sin automatizaciones), con su enlace de siempre.
+ */
+export function build_marketplace_carousel_items(projects: readonly ClientProject[]): LiquidGlassItem[] {
+  return select_marketplace_items(projects)
+    .filter((item) => item.kind !== "automation")
+    .map((item) => ({
+      src: `${item.image.src_base}.webp`,
+      src_2x: `${item.image.src_base}@2x.webp`,
+      title: item.name,
+      subtitle: `${item.kind_label} · ${item.sector}`,
+      href: item.primary.href,
+      external: item.primary.external,
+    }));
 }

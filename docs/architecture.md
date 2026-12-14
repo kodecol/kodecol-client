@@ -38,7 +38,7 @@ src/features/     Vertical slices. Cada slice = componentes + content.ts + types
 src/shared/       Design system y utilidades transversales. No conoce el negocio.
   ui/             Componentes reutilizables (glass_card, button, reveal, navbar, breadcrumb,
                   skip_link, static_picture, layered_scene, giant_word, velaris_gradient,
-                  warp_carousel, black_hole, curved_band, perspective_tunnel...). También el
+                  warp_carousel, black_hole, curved_band, liquid_glass_carousel...). También el
                   destino de las primitivas de shadcn (ver §9).
   seo/            Capa de SEO: JsonLd, build_page_metadata, urls, nodos de schema.org.
                   Ver §10.
@@ -112,7 +112,7 @@ la hoja client mínima (ej. `hero_section.tsx` server → `hero_visual.tsx` clie
 
 Hojas client existentes: `reveal`, `experience_timeline`, `navbar_client`, `giant_word`,
 `fireflies`, `velaris_gradient`, `warp_carousel`, `black_hole`, `curved_band`,
-`perspective_tunnel`, `marketplace_grid` (filtros del marketplace de proyectos), `anatomy_leaders` y `flow_line`
+`liquid_glass_carousel`, `marketplace_grid` (filtros del marketplace de proyectos), `anatomy_leaders` y `flow_line`
 (fichas de proyecto), `catalog_folder` y `process_stepper` (catálogo). Todas se pausan fuera de pantalla y respetan `prefers-reduced-motion`.
 
 ## 6. Contenido
