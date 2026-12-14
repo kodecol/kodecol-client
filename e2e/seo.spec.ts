@@ -53,6 +53,11 @@ const ROUTES: readonly SeoRoute[] = [
     expected_types: ["Organization", "WebSite", "WebPage", "BreadcrumbList", "SoftwareApplication"],
   },
   {
+    path: "/catalogo",
+    og_type: "website",
+    expected_types: ["Organization", "WebSite", "WebPage", "BreadcrumbList", "OfferCatalog"],
+  },
+  {
     path: "/proyectos",
     og_type: "website",
     expected_types: ["Organization", "WebSite", "CollectionPage", "BreadcrumbList", "ItemList"],

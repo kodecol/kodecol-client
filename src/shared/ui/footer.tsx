@@ -7,6 +7,7 @@ import { LegalBadge } from "@/shared/ui/legal_badge";
 const FOOTER_NAV = [
   { label: "Inicio", href: "/" },
   { label: "Servicios", href: "/servicios" },
+  { label: "Catálogo y precios", href: "/catalogo" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Axi Connect", href: "/marcas/axi-connect" },
   { label: "Biblioteca", href: "/biblioteca" },

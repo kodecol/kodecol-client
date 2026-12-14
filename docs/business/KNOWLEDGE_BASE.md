@@ -116,7 +116,24 @@ que nadie del negocio tocara el teléfono. En el sitio de Kodecol no se publican
   ("Hola Kodecol, quiero automatizar un proceso de mi empresa.").
 - **Primer paso:** diagnóstico. Entender el proceso real (no el del manual) y priorizar por retorno.
 - **Relación:** aliado, no proveedor. Nos involucramos en el resultado.
-- **No publicamos precios** en el sitio: cada proyecto se cotiza tras entender el caso.
+- **Precios de partida públicos en `/catalogo`** (decisión de Cristian, 14 dic. 2026). Son
+  «desde», en USD, antes de impuestos y vigentes hasta el 31 dic. 2027; el diagnóstico fija
+  un precio cerrado. La fuente única es `src/features/catalog/content.ts` (y el PDF de
+  `public/docs/` debe decir lo mismo):
+
+  | Línea | Desde |
+  |---|---|
+  | Landing de impacto | 300 USD (1–2 semanas) |
+  | Sitio de marca | 500 USD (3–4 semanas) |
+  | Tienda premium | 700 USD (4–6 semanas, hasta 50 productos) |
+  | Automatización de procesos | 300 USD por proceso + operación desde 50 USD/mes |
+  | IA a la medida | 400 USD (piloto) |
+  | Apps móviles / de escritorio | 1.000 USD (por fases) |
+  | Software a la medida | a consultar |
+  | Hora de desarrollo | 25 USD · soporte desde 100 USD/mes · bolsa de 20 h por 450 USD |
+
+  Condiciones: 50 % al iniciar y 50 % al entregar, 3 meses de garantía, código y cuentas a
+  nombre del cliente en proyectos a la medida. Los precios de Axi Connect siguen sin publicarse.
 
 ---
 

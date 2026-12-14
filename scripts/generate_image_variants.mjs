@@ -31,6 +31,9 @@ const FIXED_SOURCES = [
   /* Miembros de la crew sin ficha propia: no tienen JSON en content/developers/,
      así que read_profile_photos() no los ve y hay que listarlos aquí. */
   { path: "public/images/team/juan_carlos_lopez_v2.png", width: 460 },
+  /* Fotos de los casos de automatización del /catalogo (Terpel y Fedegolf). */
+  { path: "public/images/catalog/case_terpel.jpg", width: 600 },
+  { path: "public/images/catalog/case_fedegolf.jpg", width: 600 },
   /* Escenas de la pradera (renders 3D propios, en capas: fondo + objeto con alfa).
      Fondo y recorte deben tener el MISMO ancho de variante para que calcen. */
   { path: "public/images/scenes/hero_desktop.jpg", width: 1600 },

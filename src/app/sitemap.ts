@@ -58,6 +58,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services
       .get_all_slugs()
       .map((slug) => to_entry(`/servicios/${slug}`, `services/${slug}`, "monthly", 0.9)),
+    /* Catálogo con precios públicos: compite por «precio página web» y similares. */
+    to_entry("/catalogo", "catalog", "monthly", 0.9),
     /* Proyectos: la prueba social de la fábrica de software. */
     to_entry("/proyectos", null, "monthly", 0.9),
     ...projects

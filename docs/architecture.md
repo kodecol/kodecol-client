@@ -27,6 +27,9 @@ src/features/     Vertical slices. Cada slice = componentes + content.ts + types
                   más la plantilla del índice /servicios.
   project/        UNA plantilla polimórfica que recibe ClientProject por props (proyectos
                   hechos para clientes), más la plantilla del índice /proyectos.
+  catalog/        Catálogo comercial /catalogo: precios, planes y condiciones en content.ts
+                  (fuente única de los precios), estilos acotados a .cat en catalog.css
+                  (como la Biblioteca bajo .lib) e ilustraciones SVG en art/.
 src/shared/       Design system y utilidades transversales. No conoce el negocio.
   ui/             Componentes reutilizables (glass_card, button, reveal, navbar, breadcrumb,
                   skip_link, static_picture, layered_scene, giant_word, velaris_gradient,
@@ -105,7 +108,7 @@ la hoja client mínima (ej. `hero_section.tsx` server → `hero_visual.tsx` clie
 Hojas client existentes: `reveal`, `experience_timeline`, `navbar_client`, `giant_word`,
 `fireflies`, `velaris_gradient`, `warp_carousel`, `black_hole`, `curved_band`,
 `perspective_tunnel`, `stack_depth` (pila de proyectos), `anatomy_leaders` y `flow_line`
-(fichas de proyecto). Todas se pausan fuera de pantalla y respetan `prefers-reduced-motion`.
+(fichas de proyecto), `catalog_folder` y `process_stepper` (catálogo). Todas se pausan fuera de pantalla y respetan `prefers-reduced-motion`.
 
 ## 6. Contenido
 
@@ -266,7 +269,7 @@ ni `headers()`, ni `redirects()`, ni ISR. Toda decisión de servidor vive en `pu
 ### Scripts de assets
 
 ```bash
-pnpm assets           # brand:assets + og:images + images:variants
+pnpm assets           # brand:assets + og:images + og:biblioteca + og:catalogo + images:variants
 pnpm serve:out        # sirve out/ emulando el .htaccess (puerto 4321)
 ```
 Todo lo generado es determinista y **se commitea**.
